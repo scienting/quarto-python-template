@@ -1,0 +1,2 @@
+# Prevent noisy diffs and 3-way merge conflicts on the Pixi lockfile
+pixi.lock merge=binary linguist-language=YAML linguist-generated=true

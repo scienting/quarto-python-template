@@ -1,0 +1,24 @@
+---
+title: "My Website"
+toc: false
+---
+
+Welcome to your [Quarto](https://quarto.org/) starter site.
+Replace this homepage in `website/index.qmd` with your project overview, documentation, or research summary.
+
+## What is here
+
+Every [Jupyter](https://jupyter.org/) notebook and Quarto document in `website/notebooks/` appears automatically in the [notebooks section](notebooks/index.qmd), starting with an [example data analysis](notebooks/example-analysis.ipynb).
+The [authoring guide](guide/index.qmd) demonstrates callouts, tabs, numbered equations, and theme overrides.
+Use the [about page](about.qmd) for project background, contributors, and contact links.
+You can adapt or remove any of these pages while keeping the code and build workflow behind them.
+
+## How the workflow fits together
+
+Notebooks and tests import shared [Python](https://www.python.org/) code from `src/site_kit/` instead of duplicating it.
+Quarto renders in [freeze mode](https://quarto.org/docs/projects/code-execution.html#freeze) (`execute: freeze: auto`), reusing saved notebook outputs and cached computations.
+[GitHub Actions](https://docs.github.com/en/actions) workflows also cache [Pixi](https://pixi.sh/) environments and Quarto state so remote builds stay fast.
+
+Before pushing, run `pixi run check` to catch problems locally.
+[Ruff](https://docs.astral.sh/ruff/) lints code and checks formatting, [ty](https://docs.astral.sh/ty/) verifies static types, and [Harper](https://writewithharper.com/) reviews spelling and grammar.
+Then [pytest](https://docs.pytest.org/) runs the test suite, followed by site rendering and HTML link validation.

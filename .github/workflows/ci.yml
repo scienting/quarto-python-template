@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Pixi (dev environment)
+        uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          environments: dev
+          cache: true
+
+      - name: Restore Quarto project cache
+        uses: actions/cache@v6
+        with:
+          path: website/.quarto
+          key: quarto-cache-${{ runner.os }}-${{ hashFiles('pixi.toml', 'website/_quarto.yml', 'website/**') }}
+          restore-keys: |
+            quarto-cache-${{ runner.os }}-
+
+      - name: Lint Python and notebooks (Ruff)
+        run: pixi run -e dev lint
+
+      - name: Check formatting (Ruff)
+        run: pixi run -e dev format-check
+
+      - name: Type-check Python (ty)
+        run: pixi run -e dev typecheck
+
+      - name: Check spelling and grammar (Harper)
+        run: pixi run -e dev spell
+
+      - name: Run unit and notebook tests (pytest)
+        run: pixi run -e dev test
+
+      - name: Render Quarto website
+        run: pixi run -e dev build
+
+      - name: Validate built site links, assets, and HTML
+        run: pixi run -e dev check-site

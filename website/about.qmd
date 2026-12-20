@@ -1,0 +1,15 @@
+---
+title: "About"
+toc: false
+---
+
+Edit `website/about.qmd` to introduce your project and its contributors, note the license, and tell readers how to reach you.
+
+## Making this template yours
+
+Start by setting the site title, description, and navigation links in `website/_quarto.yml`.
+Next, rename the [Python](https://www.python.org/) package in `src/site_kit/` and update the workspace and project names in `pixi.toml` and `pyproject.toml`.
+From there, replace `data/sample_metrics.csv` and `website/notebooks/example-analysis.ipynb` with your own datasets and notebooks.
+
+To publish on [GitHub Pages](https://pages.github.com/), open your repository Settings, go to Pages, and set the source to [GitHub Actions](https://docs.github.com/en/actions).
+Every push to main then builds, validates, and deploys the site automatically.

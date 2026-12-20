@@ -1,0 +1,9 @@
+month,group,samples,score,latency_ms
+2026-01,baseline,120,74.2,48.5
+2026-01,optimized,120,82.6,31.0
+2026-02,baseline,135,75.8,47.2
+2026-02,optimized,135,85.1,29.4
+2026-03,baseline,140,76.4,46.8
+2026-03,optimized,140,87.3,27.9
+2026-04,baseline,150,77.1,46.1
+2026-04,optimized,150,88.9,26.5

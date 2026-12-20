@@ -1,0 +1,17 @@
+Bootswatch
+Dependabot
+JupyterLab
+Pixi
+SCSS
+TSV
+cosmo
+eq
+harper
+ipykernel
+nbclient
+nbformat
+pytest
+shortcodes
+tabset
+tabsets
+ty

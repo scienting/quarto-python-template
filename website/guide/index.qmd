@@ -1,0 +1,75 @@
+---
+title: "Authoring guide"
+description: "A short tour of writing Quarto pages, notebooks, and theme overrides in this template."
+---
+
+This guide demonstrates core [Quarto](https://quarto.org/) features inside a standalone documentation section.
+Adapt or remove `website/guide/` as you write your own pages.
+
+## Callouts
+
+[Callouts](https://quarto.org/docs/authoring/callouts.html) highlight tips, notes, and caveats without interrupting the surrounding narrative.
+
+::: {.callout-tip}
+## Keep shared Python code in the package
+Put reusable parsing, modeling, or formatting helpers in `src/site_kit/` instead of duplicating them across notebooks.
+[Pixi](https://pixi.sh/) installs the package in editable mode, so notebooks pick up changes immediately and you can test every helper with [pytest](https://docs.pytest.org/).
+:::
+
+::: {.callout-note}
+## How automatic caching works
+With [freeze mode](https://quarto.org/docs/projects/code-execution.html#freeze) set to `auto`, Quarto caches results from executable `.qmd` pages under `website/_freeze/` and renders [Jupyter](https://jupyter.org/) notebooks directly from their saved cell outputs.
+Committing executed notebooks, along with `website/_freeze/` when present, keeps [GitHub Actions](https://docs.github.com/en/actions) builds fast by skipping remote code execution.
+:::
+
+Use callouts for standalone asides; switch to tabs when readers need only one view at a time.
+
+## Tabs
+
+[Tabsets](https://quarto.org/docs/output-formats/html-basics.html#tabsets) keep parallel commands, platform instructions, or language variants compact instead of stacking them vertically.
+Wrap sibling headings in a `.panel-tabset` div to turn each into a tab, as shown below with three everyday Pixi commands.
+
+::: {.panel-tabset}
+
+### Preview locally
+
+Start a Quarto server that reloads your browser whenever you save edits.
+
+```bash
+pixi run serve
+```
+
+### Run full verification
+
+Check code, types, and prose, then run tests, render the site, and validate the built HTML.
+
+```bash
+pixi run check
+```
+
+### Add a package
+
+Install packages from `conda-forge` and update `pixi.toml` and `pixi.lock`.
+
+```bash
+pixi add pandas matplotlib
+```
+
+:::
+
+## Mathematics and cross-references
+
+Quarto typesets LaTeX math inline, such as the sample mean $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$, and as display equations:
+
+$$
+\Delta = \frac{\bar{x}_{\text{optimized}} - \bar{x}_{\text{baseline}}}{\bar{x}_{\text{baseline}}} \times 100\%
+$$ {#eq-relative-gain}
+
+Adding `{#eq-relative-gain}` after the closing `$$` numbers the equation so you can refer to it with Quarto's [cross-reference syntax](https://quarto.org/docs/authoring/cross-references.html).
+Anywhere on the page, `@eq-relative-gain` renders as @eq-relative-gain.
+If you misspell or remove a label, `scripts/check_site.py` catches the unresolved reference during `pixi run check`.
+
+## Styling
+
+Light and dark modes extend the [cosmo](https://bootswatch.com/cosmo/) and [darkly](https://bootswatch.com/darkly/) themes from [Bootswatch](https://bootswatch.com/) with `website/styles/theme-light.scss` and `website/styles/theme-dark.scss`.
+In either file, override [SCSS](https://quarto.org/docs/output-formats/html-themes.html#customizing-themes) variables under `/*-- scss:defaults --*/` or add CSS rules under `/*-- scss:rules --*/` to adjust colors, spacing, and typography without replacing the base themes.

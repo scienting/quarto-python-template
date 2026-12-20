@@ -1,0 +1,27 @@
+# Pixi environment (keep pixi.toml and pixi.lock tracked)
+.pixi/
+
+# Quarto build outputs and caches
+# Keep website/_freeze/ tracked so GitHub Actions reuses cached code outputs
+/_site/
+website/_site/
+.quarto/
+website/.quarto/
+**/*.quarto_ipynb
+**/site_libs/
+
+# Jupyter, Python, and test caches
+.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# OS artifacts
+.DS_Store
+Thumbs.db

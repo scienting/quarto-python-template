@@ -1,0 +1,14 @@
+---
+title: "Notebooks"
+listing:
+  contents:
+    - "*.ipynb"
+    - "*.qmd"
+    - "!index.qmd"
+  type: table
+  sort: "title"
+  fields: [title, description]
+---
+
+The table below automatically lists every [Jupyter](https://jupyter.org/) notebook and [Quarto](https://quarto.org/) document in `website/notebooks/`.
+It sorts entries alphabetically and shows the `title` and `description` fields from each file's YAML front matter.

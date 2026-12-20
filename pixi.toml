@@ -1,0 +1,42 @@
+[workspace]
+name = "quarto-site-template"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
+
+[dependencies]
+python = ">=3.13,<3.15"
+quarto = ">=1.8,<2"
+jupyterlab = ">=4"
+ipykernel = ">=6"
+
+[pypi-dependencies]
+site-kit = { path = ".", editable = true }
+
+[environments]
+default = { solve-group = "default" }
+dev = { features = ["dev"], solve-group = "default" }
+
+[tasks]
+lab = { cmd = "jupyter lab", description = "Launch JupyterLab to edit and run notebooks" }
+serve = { cmd = "quarto preview website", description = "Preview the Quarto website locally with live reload" }
+build = { cmd = "quarto render website", description = "Render the Quarto website into website/_site/" }
+check-site = { cmd = "python scripts/check_site.py website/_site", description = "Validate internal links, anchors, assets, alt text, and HTML in website/_site/" }
+
+[feature.dev.dependencies]
+ruff = ">=0.14"
+ty = ">=0.0.84"
+harper = ">=2,<3"
+pytest = ">=8"
+nbclient = ">=0.10"
+nbformat = ">=5.10"
+pre-commit = ">=4"
+
+[feature.dev.tasks]
+lint = { cmd = "ruff check .", description = "Lint Python files and Jupyter notebooks with Ruff" }
+format = { cmd = "ruff format .", description = "Format Python files and Jupyter notebooks with Ruff" }
+format-check = { cmd = "ruff format --check .", description = "Verify formatting with Ruff without modifying files" }
+typecheck = { cmd = "ty check", description = "Type-check Python modules, scripts, and tests with ty" }
+spell = { cmd = "python scripts/check_prose.py", description = "Check spelling and grammar across Markdown, Quarto, and notebook prose with Harper" }
+test = { cmd = "pytest", description = "Run unit, site-validator, and notebook execution tests" }
+check = { depends-on = ["lint", "format-check", "typecheck", "spell", "test", "build", "check-site"], description = "Run the full lint, typecheck, spell, test, build, and site-integrity pipeline" }

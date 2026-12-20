@@ -1,0 +1,36 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: "\\.(md|qmd)$"
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: pixi run -e dev ruff check --force-exclude
+        language: system
+        types_or: [python, jupyter]
+      - id: ruff-format
+        name: ruff format --check
+        entry: pixi run -e dev ruff format --check --force-exclude
+        language: system
+        types_or: [python, jupyter]
+      - id: ty-check
+        name: ty check
+        entry: pixi run -e dev ty check
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: harper
+        name: harper prose check
+        entry: pixi run -e dev python scripts/check_prose.py
+        language: system
+        files: "\\.(md|qmd|ipynb)$"

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "site-kit"
+version = "0.1.0"
+description = "Reusable Python helpers for this Quarto website."
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/site_kit"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+extend-include = ["*.ipynb"]
+exclude = [
+    ".pixi",
+    ".quarto",
+    "_site",
+    "website/_site",
+    "website/_freeze",
+    "website/.quarto",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # Ruff-specific rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = [
+    "E402", # imports may appear after narrative or setup cells
+]
+
+[tool.ty.environment]
+python-version = "3.13"
+root = ["./src", "./scripts"]
+
+[tool.ty.src]
+include = ["src", "scripts", "tests"]
+exclude = [".pixi", "_site", "website/_site", "website/_freeze"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]

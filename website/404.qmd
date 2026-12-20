@@ -1,0 +1,8 @@
+---
+title: "Page not found"
+toc: false
+---
+
+Nothing lives at this address, likely because the page moved or the link is outdated.
+Start from the [homepage](index.qmd), browse the [notebooks](notebooks/index.qmd), or read the [authoring guide](guide/index.qmd).
+To jump straight to a topic, use search in the navigation bar.
